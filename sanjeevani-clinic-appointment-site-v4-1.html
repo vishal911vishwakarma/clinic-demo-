@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjeevani Family Clinic — Book an Appointment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Karla:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  img,svg{display:block;max-width:100%;}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  input,textarea{font:inherit;color:inherit;}
+
+  :root{
+    --paper:#F8F5FB;
+    --paper-deep:#F0EAF7;
+    --white:#FFFFFF;
+    --ink:#332B45;
+    --muted:#726B85;
+    --muted-on-dark:#C9C2DC;
+
+    --coral:#FF8574;
+    --coral-deep:#E8654F;
+    --yellow:#FFCE54;
+    --mint:#5FBE9B;
+    --sky:#6FA8D6;
+    --lilac:#B9A6E0;
+
+    --tint-coral:#FFE1DB;
+    --tint-yellow:#FFF3D2;
+    --tint-mint:#DCF3EA;
+    --tint-sky:#DCEBF5;
+    --tint-lilac:#ECE4F7;
+
+    --line:#E1D7EE;
+    --line-on-dark:rgba(255,255,255,0.18);
+
+    --font-display:'Poppins', sans-serif;
+    --font-body:'Karla', sans-serif;
+    --font-script:'Caveat', cursive;
+
+    --space-1:0.5rem; --space-2:1rem; --space-3:1.5rem; --space-4:2.25rem; --space-5:3.5rem; --space-6:5.25rem;
+
+    --radius-sm:10px; --radius-md:16px; --radius-lg:24px;
+    --shadow-card:0 2px 4px rgba(51,43,69,0.06), 0 20px 38px -20px rgba(51,43,69,0.30);
+    --ease:cubic-bezier(.22,.8,.36,1);
+  }
+
+  body{font-family:var(--font-body);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.01em;color:var(--ink);}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--space-3);}
+  section{padding:var(--space-6) 0;}
+  .script{font-family:var(--font-script);}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:0.5em;font-family:var(--font-body);font-weight:700;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--coral-deep);}
+  .eyebrow::before{content:'✎';font-size:0.9em;}
+
+  /* ---------- Spiral binding strip ---------- */
+  .spiral-strip{height:16px;background:var(--lilac);position:relative;overflow:hidden;}
+  .spiral-strip::before{content:'';position:absolute;top:50%;left:0;right:0;height:11px;transform:translateY(-50%);background-image:radial-gradient(circle 5px, var(--paper) 5px, transparent 5.6px);background-size:30px 11px;background-repeat:repeat-x;background-position:12px 0;}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5em;font-family:var(--font-body);font-weight:700;font-size:0.95rem;padding:0.85em 1.6em;border-radius:var(--radius-md);transition:all .2s var(--ease);white-space:nowrap;}
+  .btn--primary{background:var(--coral);color:#fff;box-shadow:0 14px 26px -14px rgba(232,101,79,0.6);}
+  .btn--primary:hover{background:var(--coral-deep);transform:translateY(-2px) rotate(-0.4deg);}
+  .btn--outline{border:2px solid var(--ink);color:var(--ink);}
+  .btn--outline:hover{background:var(--ink);color:#fff;}
+  .btn--full{width:100%;}
+  .btn[disabled]{opacity:0.4;pointer-events:none;}
+  .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{outline:2.5px solid var(--coral-deep); outline-offset:2px;}
+
+  /* ---------- Header ---------- */
+  .site-header{position:sticky;top:0;z-index:40;background:rgba(248,245,251,0.92);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink);}
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;padding-bottom:1rem;}
+  .brand{display:flex;align-items:center;gap:0.7rem;}
+  .brand-mark{width:38px;height:38px;border-radius:9px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;transform:rotate(-4deg);}
+  .brand-mark svg{width:20px;height:20px;}
+  .brand-name{font-family:var(--font-display);font-weight:700;font-size:1.2rem;letter-spacing:-0.01em;}
+  .brand-name span{display:block;font-family:var(--font-body);font-weight:500;font-size:0.6rem;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase;}
+
+  .site-nav{display:flex;align-items:center;gap:var(--space-4);}
+  .site-nav__links{display:flex;gap:var(--space-3);font-size:0.9rem;font-weight:700;}
+  .site-nav__links a{position:relative;padding:0.35em 0.1em;}
+  .site-nav__links a::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:5px;background:var(--yellow);z-index:-1;transition:width .2s var(--ease);border-radius:3px;}
+  .site-nav__links a:hover::after{width:100%;}
+  .nav-toggle{display:none;width:40px;height:40px;align-items:center;justify-content:center;}
+  .nav-toggle svg{width:22px;height:22px;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:var(--space-5) 0 var(--space-6);}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr 0.95fr;gap:var(--space-5);align-items:center;}
+  .hero-copy .script{display:block;font-size:1.7rem;color:var(--coral-deep);margin-bottom:0.2rem;}
+  .hero-copy h1{font-size:clamp(2.1rem, 3.7vw, 3rem);line-height:1.14;margin:0.2em 0 0.5em;max-width:14ch;}
+  .hero-copy p{max-width:44ch;color:var(--muted);font-size:1.05rem;margin-bottom:var(--space-3);}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:var(--space-3);}
+  .hero-note{display:flex;align-items:center;gap:0.7rem;font-size:0.85rem;color:var(--muted);}
+  .hero-note svg{width:16px;height:16px;flex-shrink:0;color:var(--coral-deep);}
+
+  .week-card{position:relative;background:var(--white);border:1.5px solid var(--ink);border-radius:var(--radius-lg);padding:var(--space-3);box-shadow:var(--shadow-card);transform:rotate(1.2deg);}
+  .week-card__label{font-family:var(--font-script);font-size:1.4rem;color:var(--coral-deep);margin-bottom:0.8rem;}
+  .week-grid{display:grid;grid-template-columns:repeat(7, 1fr);gap:0.4rem;}
+  .week-day{border:1.5px solid var(--line);border-radius:10px;padding:0.6rem 0.2rem;text-align:center;background:var(--paper);}
+  .week-day__name{display:block;font-family:var(--font-body);font-weight:700;font-size:0.72rem;color:var(--muted);}
+  .week-day__mark{display:block;margin-top:0.4rem;font-size:0.65rem;font-weight:700;color:var(--mint);}
+  .week-day.is-closed{background:transparent;border-style:dashed;opacity:0.55;}
+  .week-day.is-closed .week-day__mark{color:var(--muted);}
+  .week-day.is-today{background:var(--coral);border-color:var(--coral-deep);transform:scale(1.08);box-shadow:0 8px 18px -8px rgba(232,101,79,0.55);}
+  .week-day.is-today .week-day__name,.week-day.is-today .week-day__mark{color:#fff;}
+  .week-card__note{margin-top:0.9rem;font-size:0.82rem;color:var(--muted);}
+  .week-card__tape{position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);width:78px;height:28px;background:repeating-linear-gradient(135deg, rgba(255,255,255,0.9) 0 6px, rgba(255,255,255,0.55) 6px 12px);box-shadow:0 2px 4px rgba(51,43,69,0.18);border-radius:2px;}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease), transform .7s var(--ease);}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  .section-head{max-width:640px;margin-bottom:var(--space-4);}
+  .section-head h2{font-size:clamp(1.7rem, 2.6vw, 2.3rem);margin-top:0.4em;}
+  .section-head p{color:var(--muted);margin-top:0.7em;font-size:1.02rem;}
+
+  /* ---------- About doctor ---------- */
+  .about{display:grid;grid-template-columns:0.7fr 1.3fr;gap:var(--space-5);align-items:center;}
+  .polaroid{position:relative;background:var(--white);padding:14px 14px 52px;border-radius:6px;box-shadow:var(--shadow-card);transform:rotate(-3deg);max-width:280px;margin:0 auto;}
+  .polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;border-radius:3px;background:var(--paper-deep);}
+  .polaroid figcaption{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:var(--font-script);font-size:1.4rem;color:var(--ink);}
+  .polaroid__tape{position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(2deg);width:78px;height:28px;background:repeating-linear-gradient(135deg, rgba(255,255,255,0.9) 0 6px, rgba(255,255,255,0.55) 6px 12px);box-shadow:0 2px 4px rgba(51,43,69,0.18);border-radius:2px;}
+
+  .about-copy blockquote{font-family:var(--font-script);font-weight:600;font-size:clamp(1.5rem, 2.2vw, 1.8rem);color:var(--coral-deep);line-height:1.35;margin:0.4em 0 0.7em;}
+  .about-copy blockquote cite{display:block;font-family:var(--font-body);font-style:normal;font-weight:700;font-size:0.8rem;color:var(--muted);margin-top:0.5em;letter-spacing:0.02em;}
+  .about-copy > p{color:var(--muted);margin:1em 0;max-width:54ch;}
+  .credential-row{display:flex;flex-wrap:wrap;gap:0.6rem;margin:1.1rem 0;}
+  .credential-tag{font-family:var(--font-body);font-weight:700;font-size:0.78rem;border:1.5px dashed var(--ink);border-radius:100px;padding:0.5em 1em;color:var(--ink);background:var(--tint-yellow);}
+  .stat-row{display:flex;gap:var(--space-4);margin-top:var(--space-3);border-top:2px dashed var(--line);padding-top:var(--space-3);}
+  .stat b{display:block;font-family:var(--font-display);font-size:1.8rem;color:var(--coral-deep);line-height:1;}
+  .stat span{font-family:var(--font-body);font-weight:600;font-size:0.74rem;letter-spacing:0.02em;text-transform:uppercase;color:var(--muted);}
+
+  /* ---------- Services (sticky notes) ---------- */
+  .service-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:2rem;}
+  .service-card{position:relative;border-radius:var(--radius-md);padding:var(--space-3);box-shadow:var(--shadow-card);}
+  .service-card:nth-child(6n+1){background:var(--tint-coral);transform:rotate(-1.6deg);}
+  .service-card:nth-child(6n+2){background:var(--tint-yellow);transform:rotate(1.2deg);}
+  .service-card:nth-child(6n+3){background:var(--tint-mint);transform:rotate(-1deg);}
+  .service-card:nth-child(6n+4){background:var(--tint-sky);transform:rotate(1.6deg);}
+  .service-card:nth-child(6n+5){background:var(--tint-lilac);transform:rotate(-1.3deg);}
+  .service-card:nth-child(6n+6){background:var(--tint-coral);transform:rotate(1deg);}
+  .service-card:hover{transform:translateY(-5px) rotate(0deg) !important;box-shadow:0 26px 48px -22px rgba(51,43,69,0.32);}
+  .service-card__tape{position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-4deg);width:64px;height:24px;background:repeating-linear-gradient(135deg, rgba(255,255,255,0.9) 0 6px, rgba(255,255,255,0.55) 6px 12px);box-shadow:0 2px 4px rgba(51,43,69,0.16);border-radius:2px;}
+  .service-card__thumb{width:64px;height:64px;border-radius:50%;overflow:hidden;border:3px solid var(--white);box-shadow:0 4px 10px rgba(51,43,69,0.18);margin-bottom:0.9rem;background:var(--white);}
+  .service-card__thumb img{width:100%;height:100%;object-fit:cover;}
+  .service-card h3{font-family:var(--font-display);font-size:1.08rem;font-weight:700;margin-bottom:0.4em;}
+  .service-card p{color:var(--muted);font-size:0.92rem;}
+
+  /* ---------- Reviews (postcards) ---------- */
+  .reviews{background:var(--ink);color:#fff;}
+  .reviews .eyebrow{color:var(--yellow);}
+  .reviews .section-head h2{color:#fff;}
+  .reviews .section-head p{color:var(--muted-on-dark);}
+  .review-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:1.6rem;}
+  .review-card{position:relative;background:var(--white);color:var(--ink);border-radius:var(--radius-md);padding:var(--space-3);box-shadow:0 20px 40px -18px rgba(0,0,0,0.4);}
+  .review-card:nth-child(3n+1){transform:rotate(-2deg);}
+  .review-card:nth-child(3n+2){transform:rotate(1.5deg);}
+  .review-card:nth-child(3n+3){transform:rotate(-1deg);}
+  .review-stamp{position:absolute;top:14px;right:14px;width:44px;height:44px;border:2px dashed var(--coral-deep);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-script);font-size:1rem;font-weight:700;color:var(--coral-deep);transform:rotate(8deg);}
+  .review-stars{display:flex;gap:0.15rem;margin-bottom:0.8rem;}
+  .review-stars svg{width:14px;height:14px;color:var(--yellow);}
+  .review-card p{color:var(--muted);font-size:0.94rem;margin-bottom:1.2rem;padding-right:2.5rem;}
+  .review-name{font-family:var(--font-script);font-weight:700;font-size:1.25rem;color:var(--ink);}
+  .review-meta{font-family:var(--font-body);font-size:0.74rem;color:var(--muted);letter-spacing:0.02em;margin-top:0.1rem;}
+
+  /* ---------- Location ---------- */
+  .location{display:grid;grid-template-columns:0.9fr 1.1fr;gap:var(--space-5);align-items:stretch;}
+  .location-info{background:var(--white);border:1.5px solid var(--ink);border-radius:var(--radius-lg);padding:var(--space-4);box-shadow:var(--shadow-card);}
+  .location-info h2{font-size:1.5rem;margin-bottom:1rem;}
+  .info-row{display:flex;gap:0.9rem;padding:0.85rem 0;border-top:2px dashed var(--line);align-items:flex-start;}
+  .info-row:first-of-type{border-top:none;}
+  .info-row__icon{width:36px;height:36px;border-radius:10px;background:var(--tint-mint);color:var(--mint);display:flex;align-items:center;justify-content:center;flex-shrink:0;transform:rotate(-4deg);}
+  .info-row__icon svg{width:17px;height:17px;}
+  .info-row b{display:block;font-size:0.95rem;margin-bottom:0.15rem;}
+  .info-row span{color:var(--muted);font-size:0.9rem;}
+  .map-frame{position:relative;border-radius:var(--radius-lg);overflow:hidden;border:1.5px solid var(--ink);min-height:340px;box-shadow:var(--shadow-card);transform:rotate(-0.6deg);}
+  .map-frame iframe{width:100%;height:100%;min-height:340px;border:0;}
+  .map-frame__tape{position:absolute;top:-14px;left:24px;transform:rotate(-8deg);width:80px;height:28px;background:repeating-linear-gradient(135deg, rgba(255,255,255,0.9) 0 6px, rgba(255,255,255,0.6) 6px 12px);box-shadow:0 2px 4px rgba(51,43,69,0.18);z-index:2;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:var(--muted-on-dark);padding:var(--space-5) 0 var(--space-3);}
+  .footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4);padding-bottom:var(--space-4);border-bottom:2px dashed var(--line-on-dark);}
+  .footer-brand .brand-name{color:#fff;}
+  .footer-brand p{max-width:34ch;margin-top:0.8rem;font-size:0.9rem;}
+  .footer-links{display:flex;gap:var(--space-5);flex-wrap:wrap;}
+  .footer-col h4{font-family:var(--font-script);font-weight:700;font-size:1.15rem;color:var(--yellow);margin-bottom:0.7rem;}
+  .footer-col a{display:block;font-size:0.9rem;margin-bottom:0.55rem;color:var(--muted-on-dark);}
+  .footer-col a:hover{color:#fff;}
+  .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;padding-top:var(--space-3);font-family:var(--font-body);font-size:0.76rem;color:#8B84A0;}
+
+  /* ================= Booking Modal ================= */
+  .modal-overlay{position:fixed;inset:0;background:rgba(51,43,69,0.6);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:1.2rem;z-index:100;}
+  .modal-overlay.is-open{display:flex;}
+  .modal{width:100%;max-width:560px;max-height:92vh;overflow-y:auto;background:var(--white);border-radius:var(--radius-lg);border:1.5px solid var(--ink);box-shadow:0 40px 90px -20px rgba(0,0,0,0.45);position:relative;}
+  .modal-close{position:absolute;top:1.1rem;right:1.1rem;width:36px;height:36px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;z-index:2;}
+  .modal-close svg{width:16px;height:16px;}
+  .modal-head{padding:var(--space-4) var(--space-4) var(--space-2);border-bottom:2px dashed var(--line);}
+  .modal-head .eyebrow{margin-bottom:0.6rem;}
+  .modal-head h3{font-size:1.4rem;}
+
+  .step-track{display:flex;align-items:center;gap:0.5rem;padding:1.1rem var(--space-4) 0;}
+  .step-track__item{display:flex;align-items:center;gap:0.5rem;font-family:var(--font-body);font-weight:700;font-size:0.72rem;color:var(--muted);}
+  .step-track__num{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;transition:all .25s var(--ease);}
+  .step-track__item.is-active .step-track__num{background:var(--coral);border-color:var(--coral-deep);color:#fff;}
+  .step-track__item.is-done .step-track__num{background:var(--mint);border-color:var(--mint);color:#fff;}
+  .step-track__item.is-active{color:var(--ink);}
+  .step-track__bar{flex:1;height:2px;border-top:2px dashed var(--line);background:none;}
+
+  .modal-body{padding:var(--space-3) var(--space-4) var(--space-4);}
+  .step-panel{display:none;}
+  .step-panel.is-active{display:block;}
+
+  .field{margin-bottom:1.2rem;}
+  .field label{display:block;font-family:var(--font-body);font-weight:700;font-size:0.8rem;color:var(--ink);margin-bottom:0.5rem;}
+  .field input{width:100%;background:transparent;border:none;border-bottom:2px solid var(--line);border-radius:0;padding:0.6rem 0.1rem;font-size:0.98rem;color:var(--ink);transition:border-color .2s var(--ease);}
+  .field input:focus{border-bottom-color:var(--coral-deep);outline:none;}
+  .field textarea{width:100%;background-image:repeating-linear-gradient(var(--white) 0px, var(--white) 27px, var(--line) 28px);line-height:28px;padding:2px 0.2rem 0;border:none;border-bottom:2px solid var(--line);resize:vertical;min-height:84px;font-family:var(--font-body);color:var(--ink);}
+  .field textarea:focus{border-bottom-color:var(--coral-deep);outline:none;}
+  .field small{display:block;margin-top:0.4rem;color:var(--muted);font-size:0.78rem;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem;}
+
+  .date-tabs{display:flex;gap:0.4rem;margin-bottom:1.2rem;}
+  .date-tab{flex:1;font-family:var(--font-body);font-weight:700;font-size:0.82rem;padding:0.6em 0.4em;border:1.5px solid var(--line);border-radius:100px;color:var(--muted);text-align:center;transition:all .2s var(--ease);}
+  .date-tab.is-active{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+  .slot-note{font-family:var(--font-body);font-size:0.8rem;color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;}
+  .slot-note svg{width:14px;height:14px;color:var(--coral-deep);}
+  .slot-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:0.65rem;margin-bottom:1rem;}
+  .slot{font-family:var(--font-body);font-weight:700;font-size:0.84rem;border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:0.65em 0.4em;text-align:center;color:var(--ink);background:var(--white);transition:all .18s var(--ease);}
+  .slot:hover:not(.is-taken){border-color:var(--coral-deep);color:var(--coral-deep);}
+  .slot.is-selected{background:var(--coral);border-color:var(--coral-deep);color:#fff;}
+  .slot.is-taken{color:#C3BCD1;border-color:var(--line);background:var(--paper-deep);cursor:not-allowed;text-decoration:line-through;}
+
+  .slot-legend{display:flex;gap:1.2rem;font-size:0.76rem;color:var(--muted);margin-bottom:0.4rem;}
+  .slot-legend span{display:inline-flex;align-items:center;gap:0.4rem;}
+  .slot-legend i{width:6px;height:6px;border-radius:50%;display:inline-block;}
+  .slot-legend .dot-open{background:var(--mint);}
+  .slot-legend .dot-taken{background:#C7CFD6;}
+
+  .modal-actions{display:flex;gap:0.8rem;margin-top:var(--space-3);}
+  .modal-actions .btn{flex:1;}
+
+  .confirm-panel{text-align:center;}
+  .confirm-check{width:74px;height:74px;border-radius:50%;background:var(--mint);color:#fff;display:flex;align-items:center;justify-content:center;margin:0.4rem auto 1.3rem;box-shadow:0 16px 30px -12px rgba(95,190,155,0.55);}
+  .confirm-check svg{width:34px;height:34px;}
+  .confirm-panel h3{font-size:1.5rem;margin-bottom:0.4rem;}
+  .confirm-panel > p{color:var(--muted);margin-bottom:1.6rem;}
+  .confirm-ticket{position:relative;background:var(--tint-yellow);border:1.5px solid var(--ink);border-radius:var(--radius-md) var(--radius-md) 0 0;overflow:visible;text-align:left;margin-bottom:2.2rem;transform:rotate(-1deg);box-shadow:var(--shadow-card);}
+  .confirm-ticket__body{padding:var(--space-3);}
+  .confirm-ticket__row{display:flex;justify-content:space-between;padding:0.6rem 0;border-bottom:1.5px dashed var(--ink);font-size:0.92rem;}
+  .confirm-ticket__row:last-child{border-bottom:none;}
+  .confirm-ticket__row span:first-child{color:var(--muted);font-family:var(--font-body);font-weight:700;font-size:0.76rem;text-transform:uppercase;letter-spacing:0.03em;}
+  .confirm-ticket__row span:last-child{font-weight:700;text-align:right;color:var(--ink);}
+  .confirm-ticket::after{content:'';position:absolute;left:0;right:0;bottom:-11px;height:22px;background-image:radial-gradient(circle 11px, var(--white) 11px, transparent 11.6px);background-size:22px 22px;background-repeat:repeat-x;background-position:0 -11px;}
+  .confirm-ticket__tape{position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);width:78px;height:28px;background:repeating-linear-gradient(135deg, rgba(255,255,255,0.9) 0 6px, rgba(255,255,255,0.55) 6px 12px);box-shadow:0 2px 4px rgba(51,43,69,0.18);border-radius:2px;}
+
+  /* ---------- Toast (extra booking confirmation) ---------- */
+  .toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-16px);background:var(--ink);color:#fff;padding:0.9rem 1.3rem;border-radius:var(--radius-md);box-shadow:0 24px 44px -16px rgba(0,0,0,0.45);display:flex;align-items:center;gap:0.7rem;font-family:var(--font-body);font-weight:600;font-size:0.9rem;z-index:200;opacity:0;pointer-events:none;transition:opacity .3s var(--ease), transform .3s var(--ease);max-width:min(92vw, 420px);}
+  .toast.is-visible{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto;}
+  .toast__icon{width:26px;height:26px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .toast__icon svg{width:14px;height:14px;color:#fff;}
+  .toast__close{margin-left:0.3rem;opacity:0.6;flex-shrink:0;}
+  .toast__close:hover{opacity:1;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .week-card{order:-1;max-width:420px;margin:0 auto var(--space-3);}
+    .about{grid-template-columns:1fr;}
+    .polaroid{max-width:260px;}
+    .service-grid{grid-template-columns:repeat(2, 1fr);}
+    .review-grid{grid-template-columns:1fr;}
+    .location{grid-template-columns:1fr;}
+    .footer-links{gap:var(--space-4);}
+  }
+  @media (max-width: 680px){
+    .site-nav__links{display:none;}
+    .nav-toggle{display:flex;}
+    .service-grid{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr;}
+    .slot-grid{grid-template-columns:repeat(2, 1fr);}
+    .week-grid{grid-template-columns:repeat(4, 1fr);row-gap:0.5rem;}
+    section{padding:var(--space-5) 0;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="spiral-strip" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FFCE54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h9a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H9"/><path d="M5 4h4v16H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="M12 9h4M12 13h4"/></svg>
+      </span>
+      <span class="brand-name">Sanjeevani<span>Family Clinic</span></span>
+    </a>
+    <nav class="site-nav">
+      <ul class="site-nav__links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#location">Location</a></li>
+      </ul>
+      <button class="btn btn--outline" data-open-modal>Book Appointment</button>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">Sanjeevani Family Clinic · Afternoon OPD</span>
+        <span class="script">Pencil yourself in —</span>
+        <h1>for a 2 PM slot with Dr. Rathore.</h1>
+        <p>Sanjeevani keeps one simple afternoon book. Pick your own 10-minute window and walk in exactly when it's your turn — no waiting room guesswork.</p>
+        <div class="hero-actions">
+          <button class="btn btn--primary" data-open-modal>Book Appointment</button>
+          <a href="tel:+917550012345" class="btn btn--outline">Call Clinic</a>
+        </div>
+        <div class="hero-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          MG Road, Bhopal · Dr. Arjun Rathore, MBBS, MD (General Medicine)
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="week-card">
+          <div class="week-card__tape"></div>
+          <div class="week-card__label">This week's book</div>
+          <div class="week-grid" id="weekGrid"></div>
+          <p class="week-card__note">Every slot is 10 minutes, 2:00–4:00 PM · online booking opens 1 day ahead.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT DOCTOR ================= -->
+  <section id="about">
+    <div class="wrap about">
+      <div class="reveal">
+        <figure class="polaroid">
+          <div class="polaroid__tape"></div>
+          <img src="https://images.pexels.com/photos/19438566/pexels-photo-19438566.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Dr. Arjun Rathore, General Physician at Sanjeevani Family Clinic">
+          <figcaption>Dr. Arjun Rathore</figcaption>
+        </figure>
+      </div>
+      <div class="about-copy reveal">
+        <span class="eyebrow">About the doctor</span>
+        <blockquote>
+          "I built this practice on one idea — give every patient the full ten minutes they deserve."
+          <cite>— Dr. Arjun Rathore, MBBS, MD (General Medicine)</cite>
+        </blockquote>
+        <p>Dr. Arjun Rathore has run the afternoon OPD at Sanjeevani since 2014 — treating everything from seasonal fever to long-term diabetes and BP care for families across three generations.</p>
+        <p>He keeps consultations unhurried on purpose: every patient gets their full ten minutes, so nobody's concern gets rushed through.</p>
+        <div class="credential-row">
+          <span class="credential-tag">MBBS — Gandhi Medical College</span>
+          <span class="credential-tag">MD, General Medicine</span>
+          <span class="credential-tag">Reg. No. MP-24816</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b>12+</b><span>Years in practice</span></div>
+          <div class="stat"><b>9,400+</b><span>Patients treated</span></div>
+          <div class="stat"><b>4.9</b><span>Average rating</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Services</span>
+        <h2>What you can book an appointment for</h2>
+        <p>Every service below is seen during the same 2–4 PM OPD window — pick what fits when you book.</p>
+      </div>
+      <div class="service-grid">
+
+        <div class="service-card reveal">
+          <div class="service-card__tape"></div>
+          <div class="service-card__thumb"><img src="https://images.pexels.com/photos/7659873/pexels-photo-7659873.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Doctor consulting with a patient"></div>
+          <h3>General Consultation</h3>
+          <p>Everyday health concerns, checkups, and referrals — the default option if you're unsure what you need.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-card__tape"></div>
+          <div class="service-card__thumb"><img src="https://images.pexels.com/photos/5712673/pexels-photo-5712673.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Digital thermometer reading"></div>
+          <h3>Fever &amp; Infection Care</h3>
+          <p>Same-day appointments for fevers, colds, and infections that need a same-day look, not a wait.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-card__tape"></div>
+          <div class="service-card__thumb"><img src="https://images.pexels.com/photos/8088866/pexels-photo-8088866.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Blood pressure monitor reading"></div>
+          <h3>Diabetes &amp; BP Management</h3>
+          <p>Ongoing monitoring, prescription reviews, and lifestyle guidance for long-term conditions.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-card__tape"></div>
+          <div class="service-card__thumb"><img src="https://images.pexels.com/photos/17378940/pexels-photo-17378940.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Mother and baby hands together"></div>
+          <h3>Child &amp; Women's Health</h3>
+          <p>Growth checks, prenatal guidance, and family planning consultations in a private setting.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-card__tape"></div>
+          <div class="service-card__thumb"><img src="https://images.pexels.com/photos/5878523/pexels-photo-5878523.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Vaccine vial and syringe"></div>
+          <h3>Vaccination</h3>
+          <p>Routine and travel immunisations for both children and adults, logged in your health record.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-card__tape"></div>
+          <div class="service-card__thumb"><img src="https://images.pexels.com/photos/40568/pexels-photo-40568.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Stethoscope resting on a medical chart"></div>
+          <h3>Full Health Checkups</h3>
+          <p>Blood work, ECG referral, and a full review — best booked as the first appointment of the day.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REVIEWS ================= -->
+  <section id="reviews" class="reviews">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Patient reviews</span>
+        <h2>What patients say after their visit</h2>
+      </div>
+      <div class="review-grid">
+
+        <div class="review-card reveal">
+          <div class="review-stamp">5.0</div>
+          <div class="review-stars">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 14.9 4.4 18.1l1.4-6.3L1 7.5l6.4-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 14.9 4.4 18.1l1.4-6.3L1 7.5l6.4-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 14.9 4.4 18.1l1.4-6.3L1 7.5l6.4-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 14.9 4.4 18.1l1.4-6.3L1 7.5l6.4-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 14.9 4.4 18.1l1.4-6.3L1 7.5l6.4-.6L10 1Z"/></svg>
+          </div>
+          <p>Booked my appointment online at noon, walked in at 2:30 and was out by 2:45. First clinic where the scheduled time actually meant something.</p>
+          <div class="review-name">Rohit Malviya</div>
+          <div class="review-meta">Visited for General Consultation</div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stamp">5.0</div>
+          <div class="review-stars">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 14.9 4.4 18.1l1.4-6.3L1 7.5l6.4-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 14.9 4.4 18.1l1.4-6.3L1 7.5l6.4-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 14.9 4.4 18.1l1.4-6.3L1 7.5l6.4-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 14.9 4.4 18.1l1.4-6.3L1 7.5l6.4-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 14.9 4.4 18.1l1.4-6.3L1 7.5l6.4-.6L10 1Z"/></svg>
+          </div>
+          <p>Dr. Rathore has been managing my mother's BP for two years now. He always asks about the family history we noted at the first visit — nothing gets forgotten here.</p>
+          <div class="review-name">Sneha Tiwari</div>
+          <div class="review-meta">Visited for BP Management</div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-stamp">4.5</div>
+          <div class="review-stars">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 14.9 4.4 18.1l1.4-6.3L1 7.5l6.4-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 14.9 4.4 18.1l1.4-6.3L1 7.5l6.4-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 14.9 4.4 18.1l1.4-6.3L1 7.5l6.4-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 14.9 4.4 18.1l1.4-6.3L1 7.5l6.4-.6L10 1Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor" opacity="0.35"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 14.9 4.4 18.1l1.4-6.3L1 7.5l6.4-.6L10 1Z"/></svg>
+          </div>
+          <p>Got my daughter's vaccination appointment booked in ten seconds on my phone. Only wish they had a morning slot too, but the afternoon window works most weeks.</p>
+          <div class="review-name">Farhan Sheikh</div>
+          <div class="review-meta">Visited for Vaccination</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOCATION ================= -->
+  <section id="location">
+    <div class="wrap location">
+      <div class="location-info reveal">
+        <span class="eyebrow">Location</span>
+        <h2>Find the clinic</h2>
+
+        <div class="info-row">
+          <span class="info-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><b>Address</b><span>2nd Floor, Sanjeevani Complex, MG Road, Bhopal, Madhya Pradesh 462001</span></div>
+        </div>
+        <div class="info-row">
+          <span class="info-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div><b>OPD Hours</b><span>Monday – Saturday, 2:00 PM – 4:00 PM</span></div>
+        </div>
+        <div class="info-row">
+          <span class="info-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+          <div><b>Phone</b><span>+91 75500 12345</span></div>
+        </div>
+        <div class="info-row">
+          <span class="info-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <div><b>Email</b><span>hello@sanjeevaniclinic.example</span></div>
+        </div>
+
+        <button class="btn btn--primary btn--full" style="margin-top:1.5rem;" data-open-modal>Book Appointment</button>
+      </div>
+      <div class="map-frame reveal">
+        <div class="map-frame__tape"></div>
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=77.395%2C23.235%2C77.430%2C23.285&amp;layer=mapnik&amp;marker=23.2599%2C77.4126"
+          loading="lazy"
+          title="Clinic location map">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-name">Sanjeevani Family Clinic</span>
+        <p>Afternoon OPD care from Dr. Arjun Rathore — general medicine, chronic care, and family health in one clinic on MG Road, Bhopal.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Clinic</h4>
+          <a href="#about">About the doctor</a>
+          <a href="#services">Services</a>
+          <a href="#reviews">Reviews</a>
+        </div>
+        <div class="footer-col">
+          <h4>Visit</h4>
+          <a href="#location">Location &amp; hours</a>
+          <a href="tel:+917550012345">Call clinic</a>
+          <a href="#" data-open-modal>Book appointment</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Sanjeevani Family Clinic</span>
+      <span>Demo site — replace doctor photo &amp; details with your own before going live</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= BOOKING MODAL ================= -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <div class="modal-head">
+      <span class="eyebrow">Sanjeevani Family Clinic</span>
+      <h3 id="modalTitle">Book Your Appointment</h3>
+    </div>
+
+    <div class="step-track">
+      <div class="step-track__item is-active" data-step-indicator="1"><span class="step-track__num">1</span>Details</div>
+      <div class="step-track__bar"></div>
+      <div class="step-track__item" data-step-indicator="2"><span class="step-track__num">2</span>Time</div>
+      <div class="step-track__bar"></div>
+      <div class="step-track__item" data-step-indicator="3"><span class="step-track__num">3</span>Confirmed</div>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- STEP 1: DETAILS -->
+      <form class="step-panel is-active" data-step-panel="1" id="detailsForm" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="fName">Full name</label>
+            <input type="text" id="fName" name="fName" required autocomplete="name" placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="fAge">Age</label>
+            <input type="number" id="fAge" name="fAge" min="0" max="120" required placeholder="e.g. 34">
+          </div>
+        </div>
+        <div class="field">
+          <label for="fPhone">Phone number</label>
+          <input type="tel" id="fPhone" name="fPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+        </div>
+        <div class="field">
+          <label for="fAddress">Address</label>
+          <input type="text" id="fAddress" name="fAddress" required placeholder="House no., street, area">
+        </div>
+        <div class="field">
+          <label for="fSince">Since when have you had this problem?</label>
+          <textarea id="fSince" name="fSince" required placeholder="e.g. Fever and body ache for the last 3 days"></textarea>
+        </div>
+        <div class="field">
+          <label for="fHistory">Family medical history</label>
+          <textarea id="fHistory" name="fHistory" placeholder="e.g. Father — diabetes, Mother — BP. Leave blank if none."></textarea>
+          <small>Optional, but helps the doctor prepare before you arrive.</small>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn--primary">Next — Choose a time</button>
+        </div>
+      </form>
+
+      <!-- STEP 2: TIME SLOT -->
+      <div class="step-panel" data-step-panel="2">
+        <div class="date-tabs" id="dateTabs"></div>
+        <div class="slot-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          OPD window 2:00 – 4:00 PM · 10-minute slots · booked at least 1 day in advance
+        </div>
+        <div class="slot-legend">
+          <span><i class="dot-open"></i>Available</span>
+          <span><i class="dot-taken"></i>Booked</span>
+        </div>
+        <div class="slot-grid" id="slotGrid"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn--outline" data-back-step>Back</button>
+          <button type="button" class="btn btn--primary" id="confirmBtn" disabled>Confirm Appointment</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: CONFIRMATION -->
+      <div class="step-panel confirm-panel" data-step-panel="3">
+        <div class="confirm-check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h3>Your appointment is confirmed</h3>
+        <p>Show this confirmation at the reception when you arrive.</p>
+        <div class="confirm-ticket">
+          <div class="confirm-ticket__tape"></div>
+          <div class="confirm-ticket__body">
+            <div class="confirm-ticket__row"><span>Patient</span><span id="sumName">—</span></div>
+            <div class="confirm-ticket__row"><span>Date</span><span id="sumDate">—</span></div>
+            <div class="confirm-ticket__row"><span>Time</span><span id="sumTime">—</span></div>
+            <div class="confirm-ticket__row"><span>Doctor</span><span>Dr. Arjun Rathore</span></div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn--primary btn--full" id="doneBtn">Done</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="bookingToast" role="status" aria-live="polite">
+  <span class="toast__icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+  </span>
+  <span id="toastText">Appointment confirmed!</span>
+  <button type="button" class="toast__close" id="toastClose" aria-label="Dismiss">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+
+<script>
+(function(){
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.querySelector('.site-nav__links');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '64px';
+    navLinks.style.right = '1rem';
+    navLinks.style.background = 'var(--white)';
+    navLinks.style.padding = '1rem 1.5rem';
+    navLinks.style.borderRadius = '14px';
+    navLinks.style.boxShadow = '0 12px 30px -10px rgba(51,43,69,0.28)';
+    navLinks.style.gap = '0.9rem';
+    navLinks.style.border = '1.5px solid var(--ink)';
+  });
+
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+      });
+    }, {threshold:0.15});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  // ---------- Week card ----------
+  var weekGrid = document.getElementById('weekGrid');
+  var dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var todayIdx = new Date().getDay();
+  dayNames.forEach(function(name, i){
+    var cell = document.createElement('div');
+    var closed = i === 0;
+    cell.className = 'week-day' + (i === todayIdx ? ' is-today' : '') + (closed ? ' is-closed' : '');
+    cell.innerHTML = '<span class="week-day__name">' + name + '</span><span class="week-day__mark">' + (closed ? 'Off' : '2–4') + '</span>';
+    weekGrid.appendChild(cell);
+  });
+
+  // ---------- Modal ----------
+  var overlay = document.getElementById('modalOverlay');
+  var openBtns = document.querySelectorAll('[data-open-modal]');
+  var closeBtn = document.getElementById('modalClose');
+  var doneBtn = document.getElementById('doneBtn');
+
+  function openModal(){ overlay.classList.add('is-open'); document.body.style.overflow = 'hidden'; }
+  function closeModal(){ overlay.classList.remove('is-open'); document.body.style.overflow = ''; }
+  openBtns.forEach(function(btn){ btn.addEventListener('click', function(e){ e.preventDefault(); openModal(); }); });
+  closeBtn.addEventListener('click', closeModal);
+  doneBtn.addEventListener('click', function(){ closeModal(); resetFlow(); });
+  overlay.addEventListener('click', function(e){ if(e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal(); });
+
+  var panels = document.querySelectorAll('[data-step-panel]');
+  var indicators = document.querySelectorAll('[data-step-indicator]');
+
+  function goToStep(step){
+    panels.forEach(function(p){ p.classList.toggle('is-active', p.dataset.stepPanel === String(step)); });
+    indicators.forEach(function(ind){
+      var n = parseInt(ind.dataset.stepIndicator, 10);
+      ind.classList.toggle('is-active', n === step);
+      ind.classList.toggle('is-done', n < step);
+    });
+  }
+
+  document.querySelectorAll('[data-back-step]').forEach(function(btn){
+    btn.addEventListener('click', function(){ goToStep(1); });
+  });
+
+  var detailsForm = document.getElementById('detailsForm');
+  detailsForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!detailsForm.checkValidity()){ detailsForm.reportValidity(); return; }
+    buildDateTabs();
+    goToStep(2);
+  });
+
+  var dateTabsEl = document.getElementById('dateTabs');
+  var slotGridEl = document.getElementById('slotGrid');
+  var confirmBtn = document.getElementById('confirmBtn');
+  var selectedSlot = null;
+  var selectedDateLabel = null;
+
+  // Booking opens 1 day in advance — offsets start at 1 (tomorrow), not 0 (today)
+  var takenByDate = { 1: ['2:30 – 2:40 PM', '3:10 – 3:20 PM'], 2: ['2:00 – 2:10 PM'], 3: [] };
+
+  var MONTHS_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var DAYS_FULL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+  // Compact label for the tab button, e.g. "Mon, 27 Jul"
+  function formatTabLabel(d){ return DAYS_SHORT[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()]; }
+  // Full Indian-style date (day, month name, year — never month/day order), e.g. "Monday, 27 July 2026"
+  function formatFullDate(d){ return DAYS_FULL[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS_FULL[d.getMonth()] + ' ' + d.getFullYear(); }
+
+  function buildDateTabs(){
+    dateTabsEl.innerHTML = '';
+    var today = new Date();
+    for(var i=1;i<=3;i++){
+      var d = new Date(today);
+      d.setDate(d.getDate() + i);
+      var tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'date-tab' + (i===1 ? ' is-active' : '');
+      tab.textContent = i===1 ? 'Tomorrow' : formatTabLabel(d);
+      tab.dataset.dayIndex = i;
+      tab.dataset.fullDate = formatFullDate(d);
+      tab.addEventListener('click', function(){
+        dateTabsEl.querySelectorAll('.date-tab').forEach(function(t){ t.classList.remove('is-active'); });
+        this.classList.add('is-active');
+        buildSlotGrid(parseInt(this.dataset.dayIndex, 10), this.dataset.fullDate);
+      });
+      dateTabsEl.appendChild(tab);
+    }
+    buildSlotGrid(1, dateTabsEl.querySelector('.date-tab').dataset.fullDate);
+  }
+
+  function buildSlotGrid(dayIndex, fullDateLabel){
+    slotGridEl.innerHTML = '';
+    selectedSlot = null;
+    selectedDateLabel = fullDateLabel;
+    confirmBtn.disabled = true;
+
+    var taken = takenByDate[dayIndex] || [];
+    var startMinutes = 14*60;
+    var endMinutes = 16*60;
+
+    for(var m = startMinutes; m < endMinutes; m += 10){
+      var startLabel = minutesToLabel(m);
+      var endLabel = minutesToLabel(m+10);
+      var label = startLabel + ' – ' + endLabel;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'slot';
+      btn.textContent = startLabel;
+      btn.dataset.full = label;
+      if(taken.indexOf(label) !== -1){
+        btn.classList.add('is-taken');
+        btn.disabled = true;
+      } else {
+        btn.addEventListener('click', function(){
+          slotGridEl.querySelectorAll('.slot').forEach(function(s){ s.classList.remove('is-selected'); });
+          this.classList.add('is-selected');
+          selectedSlot = this.dataset.full;
+          confirmBtn.disabled = false;
+        });
+      }
+      slotGridEl.appendChild(btn);
+    }
+  }
+
+  function minutesToLabel(total){
+    var h = Math.floor(total/60);
+    var m = total % 60;
+    var period = h >= 12 ? 'PM' : 'AM';
+    var h12 = h % 12; if(h12 === 0) h12 = 12;
+    return h12 + ':' + (m < 10 ? '0'+m : m) + ' ' + period;
+  }
+
+  var toastEl = document.getElementById('bookingToast');
+  var toastTextEl = document.getElementById('toastText');
+  var toastTimer = null;
+  function showToast(msg){
+    toastTextEl.textContent = msg;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('is-visible'); }, 6000);
+  }
+  document.getElementById('toastClose').addEventListener('click', function(){
+    toastEl.classList.remove('is-visible');
+    clearTimeout(toastTimer);
+  });
+
+  confirmBtn.addEventListener('click', function(){
+    if(!selectedSlot) return;
+    var patientName = document.getElementById('fName').value || 'there';
+    document.getElementById('sumName').textContent = document.getElementById('fName').value || '—';
+    document.getElementById('sumDate').textContent = selectedDateLabel;
+    document.getElementById('sumTime').textContent = selectedSlot;
+    goToStep(3);
+    showToast('Booked, ' + patientName + '! ' + selectedDateLabel + ' · ' + selectedSlot);
+  });
+
+  function resetFlow(){ detailsForm.reset(); goToStep(1); }
+})();
+</script>
+
+</body>
+</html>
